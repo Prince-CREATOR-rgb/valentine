@@ -1,7 +1,7 @@
 # Project: Operation "Get a Valentine" 🌹
 
 ### Status: Top Secret / Highly Classified
-**Target:** Tishika 
+**Target:** Troublemaker 
 **Objective:** Secure a "Yes" through advanced psychological button-dodging tactics.
 
 ---
