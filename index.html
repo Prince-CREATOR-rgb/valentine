@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 800px;
+            height: 500px;
+            position: relative; /* Anchor for the No button */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 { color: #d81b60; font-size: 24px; margin: 20px 0; }
+       
+        .btn-container {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            /* FIX: Prevents the button from stretching */
+            width: 100px; 
+            height: 50px;
+            flex-shrink: 0; 
+        }
+
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #eeeeee;
+            color: #757575;
+            position: absolute; 
+            transition: 0.1s ease;
+            /* Starting position */
+            top: 380px;
+            left: 180px;
+        }
+
+        img { width: 180px; border-radius: 10px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIwdW1ueHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JnB0PWEmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/c76IJLufpNwSULPk77/giphy.gif" alt="Cute Cat">
+        <h1>Tishika, Will you be my Valentine?</h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn">Yes</button>
+        </div>
+
+        <button id="noBtn">No</button>
+    </div>
+
+   <div class="container hidden" id="successMessage">
+        <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcXg4YXBiOTVpMW83OGNueHo2eW14enkxdmJvOGJxN3NsaDBvb29wcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ytu2GUYbvhz7zShGwS/giphy.gif"   alt="YAY GIF">
+        <br>
+        <h1>YAY!!! 🎆</h1>
+        <h1 style="color: #d81b60;">I knew you'd say yes! </h1>
+          <br><h1 style="color: #ee090d;"> Love You!!❤️</h1>
+        
+        </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const card = document.getElementById('mainCard');
+        const yesBtn = document.getElementById('yesBtn');
+
+        const moveButton = () => {
+            // Calculate boundaries (accounting for padding)
+            const maxX = card.offsetWidth - noBtn.offsetWidth - 20;
+            const maxY = card.offsetHeight - noBtn.offsetHeight - 20;
+
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('mainCard').classList.add('hidden');
+            document.getElementById('successMessage').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
